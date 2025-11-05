@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #1a1a1a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #0d1117;
+            color: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #58a6ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #581c87 100%);
+            color: #fff;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 span{
+            color: #58a6ff;
+            font-size: 50px;
+            font-style: oblique;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            margin-bottom: 2rem;
+            object-fit: cover;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 4rem;
+            color: #666;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #58a6ff;
+            color: #0d1117;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+            background: #0d1117;
+        }
+
+        section:nth-child(even) {
+            background: #161b22;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #e0e0e0;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #581c87 100%);
+        }
+
+        /* Resume Section */
+        .resume-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .resume-card {
+            background: #1c2128;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .resume-card h3 {
+            color: #58a6ff;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #30363d;
+            padding-bottom: 0.5rem;
+        }
+
+        .resume-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .resume-item h4 {
+            color: #e0e0e0;
+            margin-bottom: 0.3rem;
+        }
+
+        .resume-item .meta {
+            color: #8b949e;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resume-item p {
+            color: #c9d1d9;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #1e3a8a 0%, #581c87 100%);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: #1c2128;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #581c87 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 3rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            color: #e0e0e0;
+            margin-bottom: 1rem;
+        }
+
+        .project-content p {
+            color: #c9d1d9;
+            margin-bottom: 1rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background: #21262d;
+            color: #58a6ff;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            border: 1px solid #30363d;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-link {
+            color: #58a6ff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .project-link:hover {
+            color: #79c0ff;
+        }
+
+        /* Lab Challenges Section */
+        .lab-grid {
+            display: grid;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .lab-card {
+            background: #1c2128;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            border-left: 5px solid #58a6ff;
+        }
+
+        .lab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .lab-card h3 {
+            color: #e0e0e0;
+            font-size: 1.5rem;
+        }
+
+        .difficulty {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .difficulty.medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .difficulty.hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .difficulty.easy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .lab-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .lab-section h4 {
+            color: #58a6ff;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .lab-section p {
+            color: #c9d1d9;
+            line-height: 1.8;
+        }
+
+        .tools-used {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tool-tag {
+            background: #21262d;
+            color: #e0e0e0;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            border: 1px solid #30363d;
+        }
+
+        .screenshot-placeholder {
+            width: 100%;
+            height: 200px;
+            background: #21262d;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b949e;
+            margin-top: 1rem;
+            border: 1px solid #30363d;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: #1c2128;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #58a6ff;
+        }
+
+        .contact-card h3 {
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: #58a6ff;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: #0d1117;
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid #30363d;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .resume-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">My Portfolio</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#labs">Lab Challenges</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <img src="images/image1.jpg" alt="Ryan Wambua" class="profile-photo">
+            <h1>Ryan <span>Wambua</span></h1>
+            <p class="tagline">Cybersecurity Professional | Software Developer | Problem Solver</p>
+            <a href="#contact" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume">
+        <div class="container">
+            <h2>Resume</h2>
+            <div class="resume-grid">
+                <div class="resume-card">
+                    <h3>🎓 Education</h3>
+                    <div class="resume-item">
+                        <h4>Diploma in Information Technology</h4>
+                        <p class="meta">The Technical University Of Kenya | 2023 - Present</p>
+                        <p>Relevant coursework: Network Security, Data Structures, Database Management, Software Engineering</p>
+                    </div>
+                    <div class="resume-item">
+                        <h4>High School Diploma</h4>
+                        <p class="meta">Kangaru High School | 2019 - 2022</p>
+                        <p>Graduated with a mean grade of C+</p>
+                    </div>
+                </div>
+
+                <div class="resume-card">
+                    <h3>💼 Work Experience</h3>
+                    <div class="resume-item">
+                        <h4>IT Security Intern</h4>
+                        <p class="meta">Skywave Limited | June 2025 - August 2025</p>
+                        <p>Assisted in backend assessments, conducted security audits, and helped implement security policies across the organization.</p>
+                    </div>
+                    <div class="resume-item">
+                        <h4>Junior Developer</h4>
+                        <p class="meta">I$M Bank | January 2024 - March 2024</p>
+                        <p>Developing web applications, implementing security best practices, and collaborating with cross-functional teams.</p>
+                    </div> 
+                </div>
+
+                <div class="resume-card">
+                    <h3>📜 Certifications</h3>
+                    <div class="resume-item">
+                        <h4>Data Protection </h4>
+                        <p class="meta">Issued: October 2025</p>
+                    </div>
+                    <div class="resume-item">
+                        <h4>Certified Ethical Hacker (CEH)</h4>
+                        <p class="meta">In progress</p>
+                    </div>
+                    <div class="resume-item">
+                        <h4>Certified Software Engineer</h4>
+                        <p class="meta">In progress</p>
+                    </div>
+                </div>
+
+                <div class="resume-card">
+                    <h3>🛠️ Skills</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Network Security</span>
+                        <span class="skill-tag">Penetration Testing</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Wireshark</span>
+                        <span class="skill-tag">Burp Suite</span>
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">React</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">🌾</div>
+                    <div class="project-content">
+                        <h3>DigiFarm Application</h3>
+                        <p>A comprehensive digital farming platform that connects farmers with markets, provides crop management tools, and offers real-time weather updates and agricultural advice for improved farming practices.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">Express</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🌐</div>
+                    <div class="project-content">
+                        <h3>Network Traffic Analyzer</h3>
+                        <p>Real-time network packet analyzer that captures and analyzes network traffic, detects anomalies, and generates detailed reports on security threats.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Scapy</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">Chart.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">🛡️</div>
+                    <div class="project-content">
+                        <h3>Vulnerability Scanner</h3>
+                        <p>Automated web application vulnerability scanner that checks for common security issues including SQL injection, XSS, and CSRF vulnerabilities.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Requests</span>
+                            <span class="tech-tag">BeautifulSoup</span>
+                            <span class="tech-tag">RegEx</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lab Challenges Section -->
+    <section id="labs">
+        <div class="container">
+            <h2>Lab Challenges</h2>
+            <div class="lab-grid">
+                <div class="lab-card">
+                    <div class="lab-header">
+                        <h3>SQL Injection Authentication Bypass</h3>
+                        <span class="difficulty medium">Medium</span>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h4>Problem Statement</h4>
+                        <p>A web application with a vulnerable login form that doesn't properly sanitize user input. The goal was to bypass authentication and gain access to the admin panel without valid credentials.</p>
+                    </div>
+
+                    <div class="lab-section">
+                        <h4>Tools Used</h4>
+                        <div class="tools-used">
+                            <span class="tool-tag">Burp Suite</span>
+                            <span class="tool-tag">SQLMap</span>
+                            <span class="tool-tag">Browser DevTools</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-header">
+                        <h3>Cross-Site Scripting (XSS) Exploitation</h3>
+                        <span class="difficulty easy">Easy</span>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h4>Problem Statement</h4>
+                        <p>A blog platform that displayed user comments without proper sanitization. The challenge was to inject malicious JavaScript that could steal session cookies from other users.</p>
+                    </div>
+
+                    <div class="lab-section">
+                        <h4>Tools Used</h4>
+                        <div class="tools-used">
+                            <span class="tool-tag">Browser Console</span>
+                            <span class="tool-tag">Burp Suite</span>
+                            <span class="tool-tag">XSS Hunter</span>
+                            <span class="tool-tag">Python HTTP Server</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lab-card">
+                    <div class="lab-header">
+                        <h3>Network Packet Analysis and Intrusion Detection</h3>
+                        <span class="difficulty hard">Hard</span>
+                    </div>
+                    
+                    <div class="lab-section">
+                        <h4>Problem Statement</h4>
+                        <p>Analyze a PCAP file containing network traffic to identify signs of a potential security breach. The challenge involved detecting malicious activities, identifying the attack vector, and tracing the attacker's actions.</p>
+                    </div>
+
+                    <div class="lab-section">
+                        <h4>Tools Used</h4>
+                        <div class="tools-used">
+                            <span class="tool-tag">Wireshark</span>
+                            <span class="tool-tag">tcpdump</span>
+                            <span class="tool-tag">NetworkMiner</span>
+                            <span class="tool-tag">Snort</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <p>I'm always open to discussing new projects, opportunities, or collaborations. Feel free to reach out through any of the following channels:</p>
+                
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h3>Email</h3>
+                        <a href="mailto:wambuaryan97@gmail.com">wambuaryan97@gmail.com</a>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">💼</div>
+                        <h3>LinkedIn</h3>
+                        <a href="https://www.linkedin.com/in/ryan-wambua" target="_blank">linkedin.com/in/ryan-wambua</a>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">💻</div>
+                        <h3>GitHub</h3>
+                        <a href="https://github.com/Ryan-97-dev" target="_blank">github.com/Ryan-97-dev</a>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">📱</div>
+                        <h3>Phone</h3>
+                        <a href="tel:+254 726 941 137">+254 726 941 137</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Ryan Wambua. All rights reserved. | Built with passion and code</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add active class to navigation on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
